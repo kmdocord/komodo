@@ -1,0 +1,64 @@
+# Runtimes and shims
+[submodule "lo"]
+	path = vendor/lo
+	url = https://github.com/just-js/lo
+
+[submodule "quickjs"]
+	path = vendor/quickjs
+	url = https://github.com/quickjs-ng/quickjs
+
+# Downloader logic
+[submodule "DiscordPhoenixPatcher"]
+	path = vendor/DiscordPhoenixPatcher
+	url = https://github.com/Vendicated/DiscordPhoenixPatcher
+
+# ...vendors
+[submodule "PEGTL"]
+	path = kmd/vendor/PEGTL
+	url = https://github.com/taocpp/PEGTL
+
+[submodule "capstone"]
+	path = vendor/capstone
+	url = https://github.com/capstone-engine/capstone
+	branch = next
+
+[submodule "gpui-devtools"]
+	path = injectables/devtools/gpui-devtools
+	url = https://github.com/joris-gallot/gpui-devtools
+
+# ...devtools compat
+[submodule "kmdo-devtools"]
+	path = injectables/kmdo-devtools
+	url = https://github.com/kmdocord/kmdo-devtools
+
+# Building
+[submodule "MinGW-w64"]
+	path = vendor/MinGW-w64
+	url = https://git.code.sf.net/p/mingw-w64/mingw-w64
+
+[submodule "ninja"]
+	path = vendor/ninja
+	url = https://github.com/ninja-build/ninja
+
+# Our integrations
+[submodule "kiss"]
+	path = kiss
+	url = https://codeberg.org/Kmdo/kiss
+
+[submodule "plugins"]
+	path = plugins
+	url = https://codeberg.org/Kmdo/plugins
+
+# Tooling
+[submodule "manager"]
+	path = apps/manager
+	url = https://codeberg.org/Kmdo/manager
+
+[submodule "compadre"]
+	path = apps/compadre
+	url = https://codeberg.org/Kmdo/compadre
+
+# Website
+[submodule "web"]
+	path = web
+	url = https://codeberg.org/Kmdo/web

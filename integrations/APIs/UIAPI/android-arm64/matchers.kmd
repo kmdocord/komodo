@@ -1,0 +1,143 @@
+profile "UIAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "liblibdiscord_wasm_host.so"
+
+rule "android.ui.motion.apply" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeApply"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeApply"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.create" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeCreate"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeCreate"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.create-app" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeCreateApp"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeCreateApp"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.destroy" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeDestroy"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeDestroy"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.frame" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeFrame"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeFrame"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.frame-into" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeFrameInto"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeFrameInto"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.layout-views" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeLayoutViews"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeLayoutViews"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.pan-at" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativePanAt"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativePanAt"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.scroll-locks" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeScrollLocks"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeScrollLocks"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.tick" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeTick"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeTick"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.motion.wants-frame" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "MotionNative.nativeWantsFrame"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_MotionNative_nativeWantsFrame"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.portal.slot" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "PortalNative.nativeSlot"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_PortalNative_nativeSlot"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.portal.placements" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "PortalNative.nativePlacements"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_PortalNative_nativePlacements"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.ui.portal.drop" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "PortalNative.nativeDropPortal"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_motion_PortalNative_nativeDropPortal"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

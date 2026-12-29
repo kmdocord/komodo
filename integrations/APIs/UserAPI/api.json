@@ -1,0 +1,18 @@
+{
+  "id": "@crit/UserAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI", "GatewayAPI"],
+  "capabilities": [
+    "users.current",
+    "users.lookup",
+    "users.friends.list",
+    "users.friends.read",
+    "users.friends.events",
+    "users.reactions.read",
+    "users.reactions.add",
+    "users.reactions.remove"
+  ],
+  "hooks": ["user.current"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

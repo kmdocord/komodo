@@ -1,0 +1,9 @@
+{
+  "id": "@crit/base/NetAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI"],
+  "capabilities": ["net.fetch"],
+  "hooks": ["net.request"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

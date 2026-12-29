@@ -1,0 +1,13 @@
+profile "NetAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libapp.so"
+
+rule "android.net.mobile-host.network-path" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "MobileMediaHost.nativeNetworkPath"
+  section ".text"
+  symbol "Java_com_discord_media_MobileMediaHost_nativeNetworkPath"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

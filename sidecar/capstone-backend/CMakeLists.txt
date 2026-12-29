@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.20)
+project(kmdo_capstone_backend LANGUAGES CXX)
+
+find_library(CAPSTONE_LIBRARY NAMES capstone capstone.so.5 libcapstone.so.5 REQUIRED)
+add_executable(kmdo-capstone main.cpp)
+target_compile_features(kmdo-capstone PRIVATE cxx_std_20)
+target_link_libraries(kmdo-capstone PRIVATE ${CAPSTONE_LIBRARY})
+if(MSVC)
+  target_compile_options(kmdo-capstone PRIVATE /W4 /WX)
+else()
+  target_compile_options(kmdo-capstone PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()

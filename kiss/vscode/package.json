@@ -1,0 +1,52 @@
+{
+  "name": "kmdo-kiss-languages",
+  "displayName": "Komodo KISS and KMD",
+  "description": "Syntax highlighting for Komodo KISS themes and KMD discovery rules.",
+  "version": "0.1.0",
+  "publisher": "kmdo",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kiss",
+        "aliases": [
+          "KISS",
+          "kiss"
+        ],
+        "extensions": [
+          ".kiss"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kmd",
+        "aliases": [
+          "KMD",
+          "kmd"
+        ],
+        "extensions": [
+          ".kmd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kiss",
+        "scopeName": "source.kiss",
+        "path": "./syntaxes/kiss.tmLanguage.json"
+      },
+      {
+        "language": "kmd",
+        "scopeName": "source.kmd",
+        "path": "./syntaxes/kmd.tmLanguage.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "@crit/StreamAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI"],
+  "capabilities": ["stream.state", "stream.controls"],
+  "hooks": ["stream.session"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

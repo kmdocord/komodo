@@ -1,0 +1,163 @@
+profile "VoiceAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libapp.so"
+
+rule "android.voice.mobile-host.connect" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_connect"
+  section ".text"
+  symbol "dme_mobile_host_connect"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.configure" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_configure"
+  section ".text"
+  symbol "dme_mobile_host_configure"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.start" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_start"
+  section ".text"
+  symbol "dme_mobile_host_start"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.stop" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_stop"
+  section ".text"
+  symbol "dme_mobile_host_stop"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.state" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_state"
+  section ".text"
+  symbol "dme_mobile_host_state"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.call-active" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_call_active"
+  section ".text"
+  symbol "dme_mobile_host_set_call_active"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.capture-paused" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_capture_paused"
+  section ".text"
+  symbol "dme_mobile_host_set_capture_paused"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.playout-volume" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_playout_volume"
+  section ".text"
+  symbol "dme_mobile_host_set_playout_volume"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.capture-enabled" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_audio_capture_enabled"
+  section ".text"
+  symbol "dme_mobile_host_set_audio_capture_enabled"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.session-active" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_audio_session_active"
+  section ".text"
+  symbol "dme_mobile_host_set_audio_session_active"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.device-effects" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_set_device_effects"
+  section ".text"
+  symbol "dme_mobile_host_set_device_effects"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.mobile-host.call-event" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "dme_mobile_host_system_call_event"
+  section ".text"
+  symbol "dme_mobile_host_system_call_event"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.jni.configure" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "MobileMediaHost.nativeConfigure"
+  section ".text"
+  symbol "Java_com_discord_media_MobileMediaHost_nativeConfigure"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.jni.connection-call" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "MobileMediaHost.nativeConnectionCall"
+  section ".text"
+  symbol "Java_com_discord_media_MobileMediaHost_nativeConnectionCall"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.jni.start" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "MobileMediaHost.nativeStart"
+  section ".text"
+  symbol "Java_com_discord_media_MobileMediaHost_nativeStart"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.jni.stop" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "MobileMediaHost.nativeStop"
+  section ".text"
+  symbol "Java_com_discord_media_MobileMediaHost_nativeStop"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

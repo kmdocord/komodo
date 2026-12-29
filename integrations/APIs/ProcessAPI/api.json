@@ -1,0 +1,8 @@
+{
+  "id": "@crit/base/ProcessAPI",
+  "version": 1,
+  "capabilities": ["process.info"],
+  "hooks": ["process.info"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

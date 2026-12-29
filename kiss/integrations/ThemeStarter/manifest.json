@@ -1,0 +1,8 @@
+{
+  "id": "@kiss/theme-starter",
+  "name": "KISS Theme Starter",
+  "version": 1,
+  "entry": "main.ts",
+  "events": [],
+  "apis": ["@crit/UIAPI", "@crit/KISSAPI"]
+}

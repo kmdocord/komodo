@@ -1,0 +1,9 @@
+{
+  "id": "@crit/KISSAPI",
+  "version": 1,
+  "description": "Theme GPUI integration trees with the KISS styling language.",
+  "capabilities": ["ui.theme.apply", "ui.tree.query", "ui.tree.mutate", "ui.tree.hook"],
+  "hooks": [],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

@@ -1,0 +1,45 @@
+{
+  "scopeName": "source.kiss",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#directives" },
+    { "include": "#properties" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.kiss", "match": "#.*$" },
+        { "name": "comment.line.double-slash.kiss", "match": "//.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.kiss",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.kiss", "match": "\\\\." },
+        { "name": "variable.other.theme-token.kiss", "match": "\\$[\\w-]+" },
+        { "name": "constant.other.color.kiss", "match": "#[0-9a-fA-F]{3,8}\\b" }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.kiss",
+      "match": "(?<![\\w-])-?\\b\\d+(?:\\.\\d+)?\\b"
+    },
+    "directives": {
+      "name": "keyword.control.kiss",
+      "match": "\\b(?:theme|target|token|rule)\\b"
+    },
+    "properties": {
+      "name": "support.type.property-name.kiss",
+      "match": "\\b(?:background|color|border|radius|padding|gap|font-size|font-weight|opacity)\\b"
+    },
+    "punctuation": {
+      "name": "punctuation.section.block.kiss",
+      "match": "[{}\\[\\]]"
+    }
+  }
+}

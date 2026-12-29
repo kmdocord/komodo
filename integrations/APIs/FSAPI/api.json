@@ -1,0 +1,8 @@
+{
+  "id": "@crit/base/FSAPI",
+  "version": 1,
+  "capabilities": ["fs.read", "fs.write"],
+  "hooks": ["fs.read", "fs.write"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

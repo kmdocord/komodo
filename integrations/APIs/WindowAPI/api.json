@@ -1,0 +1,9 @@
+{
+  "id": "@crit/base/WindowAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI"],
+  "capabilities": ["window.state", "window.controls"],
+  "hooks": ["window.state", "window.controls"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

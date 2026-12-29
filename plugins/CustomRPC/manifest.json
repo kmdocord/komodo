@@ -1,0 +1,8 @@
+{
+  "id": "@kmdo/custom-rpc",
+  "name": "Custom RPC",
+  "version": 1,
+  "entry": "main.ts",
+  "events": [],
+  "apis": ["@crit/RPCAPI", "@crit/base/FSAPI", "@crit/SysAPI", "@crit/UIAPI"]
+}

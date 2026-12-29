@@ -1,0 +1,23 @@
+rule "process.info" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "cef-process-message-create"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 15 0c 99 d6 ed 48 8d 7c 24 08 48 89 e6 b9 15 00 00 00 ff 15 ?? ?? ?? ?? 48 8b 44 24 08 48 8b 4c 24 10 48 89 8c 24 f8 01 00 00 48 83 f8 ff 74 16 0f 10 44 24 18 0f 11 43 18 48 8b 8c 24 f8 01 00 00 e9 ?? ?? ?? ?? 48 8d 15 9d f3 c6 ed 48 8d 7c 24 08 48 89 e6 b9 1b 00 00 00 ff 15 ?? ?? ?? ?? 48 8b 44 24 08 48 8b 4c 24 10 48 89 8c 24 f0 01 00 00 48 83 f8 ff 74 16 0f 10 44 24 18 0f 11 43 18 48 8b 8c 24 f0 01 00 00 e9 ?? ?? ?? ??"
+  }
+  addend 72
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=[rsp+8]", "rsi=rsp", "rdx=cef_process_message_create", "ecx=0x1b"]
+  }
+  uses {
+    constant(0x1b)
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

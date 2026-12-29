@@ -1,0 +1,17 @@
+{
+  "name": "@kmdo/types",
+  "version": "0.1.0",
+  "private": true,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts"
+    },
+    "./gpui": {
+      "types": "./gpui.d.ts"
+    },
+    "./userplugin": {
+      "types": "./userplugin.d.ts"
+    }
+  }
+}

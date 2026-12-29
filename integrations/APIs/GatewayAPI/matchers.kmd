@@ -1,0 +1,23 @@
+rule "gateway.dispatch" {
+  target "discord-phoenix-rust-gpui"
+  api "GatewayAPI"
+  finding "gateway-event-log-config"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 35 77 90 5a ea 48 8d 7c 24 30 ba 05 00 00 00 ff 15 ?? ?? ?? ?? 49 bf 01 00 00 00 00 00 00 80 48 85 c0 74 0c 4c 39 38 75 07 44 0f b6 60 08 eb 03 45 31 e4 48 8d 35 ad d5 25 ea 48 8d 7c 24 30 ba 10 00 00 00 ff 15 ?? ?? ?? ?? 48 85 c0 74 0c 4c 39 38 75 07 44 0f b6 68 08 eb 03 45 31 ed"
+  }
+  addend 53
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=[rsp+0x30]", "rsi=logGatewayEvents", "edx=0x10"]
+  }
+  uses {
+    constant(0x10)
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

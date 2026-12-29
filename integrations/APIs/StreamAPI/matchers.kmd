@@ -1,0 +1,22 @@
+rule "stream.session" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "stream-game-launcher"
+  section ".text"
+  fingerprint {
+    bytes "41 56 53 50 49 89 f6 48 89 fb 48 8d 8f f0 02 00 00 48 8d 35 06 c6 7b ec ba 0a 00 00 00 4c 89 f7 e8 ?? ?? ?? ?? 48 8d 8b 08 03 00 00 48 8d 35 c3 ab 69 ea ba 09 00 00 00 4c 89 f7 e8 ?? ?? ?? ?? 48 8d 35 4f 66 43 e7 ba 07 00 00 00 4c 89 f7 48 89 d9 e8 ?? ?? ?? ?? 48 8d 8b 18 05 00 00 48 8d 35 aa fa 1a e7 ba 10 00 00 00 4c 89 f7 e8 ?? ?? ?? ?? 48 8d 8b 19"
+  }
+  addend 0
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi", "rsi"]
+  }
+  uses {
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

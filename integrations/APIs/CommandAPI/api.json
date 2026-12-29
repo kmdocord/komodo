@@ -1,0 +1,14 @@
+{
+  "id": "@crit/CommandAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI"],
+  "capabilities": [
+    "commands.register",
+    "commands.unregister",
+    "commands.invoke",
+    "commands.enumerate"
+  ],
+  "hooks": ["command.registry"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

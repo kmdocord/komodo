@@ -1,0 +1,55 @@
+# dependencies (bun install)
+node_modules
+
+# output
+out
+dist
+*.tgz
+.kmdo/
+
+# prebuilts
+vendor/quickjs/build/
+vendor/qjs
+
+# code coverage
+coverage
+*.lcov
+
+# logs
+logs
+_.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# dotenv environment variable files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+.env.local
+
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
+
+# IntelliJ based IDEs
+.idea
+
+# Finder (MacOS) folder config
+.DS_Store
+
+# Copyright-protected vendor files
+/discord-Linux-x64-development
+
+# Sidecar and bin deps
+/komodo-sidecar
+/vendor/qjs/*
+
+# Workspace
+/.kmdo
+
+# Token
+/publish.token
+
+# DONT INCLUDE ANY OF THIS BS THIS IS HIGHLY PROTECTED BY DISCORD
+sidecar/reports

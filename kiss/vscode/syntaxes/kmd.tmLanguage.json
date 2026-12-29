@@ -1,0 +1,51 @@
+{
+  "scopeName": "source.kmd",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#declarations" },
+    { "include": "#fields" },
+    { "include": "#matcher-functions" },
+    { "include": "#formats" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.kmd", "match": "#.*$" },
+        { "name": "comment.line.double-slash.kmd", "match": "//.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.kmd",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.kmd", "match": "\\\\." }]
+    },
+    "numbers": {
+      "name": "constant.numeric.kmd",
+      "match": "\\b(?:0x[0-9a-fA-F]+|\\d+)\\b"
+    },
+    "declarations": {
+      "name": "keyword.control.kmd",
+      "match": "\\b(?:rule|profile|import|context|variant|fingerprint|uses|hook)\\b"
+    },
+    "fields": {
+      "name": "keyword.other.kmd",
+      "match": "\\b(?:target|api|finding|section|bytes|mask|addend|minimum_bytes|status|abi|kind|convention|registers|mode|preset|architecture)\\b"
+    },
+    "matcher-functions": {
+      "name": "support.function.matcher.kmd",
+      "match": "\\b(?:buffer_near_stack|constant|calls_nearby_function|calls_import|instruction|rip_relative_memory|contains_string|references_string|lea_xref|near_match)\\b(?=\\s*(?:\\(|$))"
+    },
+    "formats": {
+      "name": "constant.language.kmd",
+      "match": "\\b(?:ELF64|PE32\\+|Mach-O64|native_default|sysv64_default|win64_default|sysv64|win64|win32|darwin64|aapcs64|detour|call)\\b"
+    },
+    "punctuation": {
+      "name": "punctuation.section.block.kmd",
+      "match": "[{}()\\[\\],:]"
+    }
+  }
+}

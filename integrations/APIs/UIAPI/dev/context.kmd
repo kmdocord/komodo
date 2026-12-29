@@ -1,0 +1,19 @@
+profile "UIAPI" target "discord-phoenix-rust-gpui"
+context "WindowAPI"
+
+rule "ui.settings-route-context" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "settings-route-near-window-state"
+  section ".text"
+  fingerprint {
+    bytes "48 89 ?? ?? 48 8b ?? ??"
+  }
+  uses {
+    near_match(api: "WindowAPI", matcher: "window.state", within: 0x100000)
+  }
+  hook detour {
+    mode detour
+    preset sysv64_default
+  }
+}

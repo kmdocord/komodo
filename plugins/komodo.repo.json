@@ -1,0 +1,14 @@
+{
+  "@meta": {
+    "version": "1.0.0",
+    "name": "Komodo user plugins"
+  },
+  "roots": ["plugins/"],
+  "integrations": {
+    "@kmdo/plugin-menu": "PluginMenu",
+    "@kmdo/message-logger": "MessageLogger",
+    "@kmdo/custom-rpc": "CustomRPC",
+    "@kmdo/friend-notifications": "FriendNotifications"
+  },
+  "apis": {}
+}

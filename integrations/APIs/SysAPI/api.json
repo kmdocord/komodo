@@ -1,0 +1,9 @@
+{
+  "id": "@crit/SysAPI",
+  "version": 1,
+  "wraps": ["UIAPI", "ExposeAPI"],
+  "capabilities": ["system.notifications", "system.tray"],
+  "hooks": [],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

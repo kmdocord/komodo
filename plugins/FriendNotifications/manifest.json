@@ -1,0 +1,14 @@
+{
+  "id": "@kmdo/friend-notifications",
+  "name": "Friend Notifications",
+  "version": 1,
+  "entry": "main.ts",
+  "events": ["MESSAGE_CREATE", "RELATIONSHIP_ADD", "RELATIONSHIP_REMOVE", "TYPING_START"],
+  "apis": [
+    "@crit/UserAPI",
+    "@crit/SysAPI",
+    "@crit/UIAPI",
+    "@crit/base/GatewayAPI",
+    "@crit/base/FSAPI"
+  ]
+}

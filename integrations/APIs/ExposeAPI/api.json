@@ -1,0 +1,8 @@
+{
+  "id": "@crit/base/ExposeAPI",
+  "version": 1,
+  "description": "Low-level AOT Phoenix references.",
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/",
+  "hooks": []
+}

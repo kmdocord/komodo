@@ -1,0 +1,9 @@
+{
+  "extends": "./user/tsconfig.json",
+  "include": [
+    "example/**/*.ts",
+    "user/**/*.ts",
+    "../plugins/**/*.ts",
+    "../kiss/integrations/**/*.ts"
+  ]
+}

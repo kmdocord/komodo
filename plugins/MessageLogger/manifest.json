@@ -1,0 +1,20 @@
+{
+  "id": "@kmdo/message-logger",
+  "name": "Message Logger",
+  "version": 1,
+  "entry": "main.ts",
+  "events": [
+    "MESSAGE_CREATE",
+    "MESSAGE_UPDATE",
+    "MESSAGE_DELETE",
+    "GUILD_CREATE",
+    "CHANNEL_CREATE"
+  ],
+  "apis": [
+    "@crit/CommandAPI",
+    "@crit/base/FSAPI",
+    "@crit/base/GatewayAPI",
+    "@crit/base/NetAPI",
+    "@crit/UIAPI"
+  ]
+}

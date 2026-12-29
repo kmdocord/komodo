@@ -1,0 +1,173 @@
+profile "VoiceAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libdiscord.so"
+
+rule "android.voice.connection.create" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.createVoiceConnection"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_createVoiceConnection"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.destroy" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.nativeDestroyInstance"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_nativeDestroyInstance"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.self-mute" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setSelfMute"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setSelfMute"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.self-deafen" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setSelfDeafen"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setSelfDeafen"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.push-to-talk" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setPTTActive"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setPTTActive"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.local-mute" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setLocalMute"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setLocalMute"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.local-volume" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setLocalVolume"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setLocalVolume"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.local-pan" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.setLocalPan"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setLocalPan"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.broadcast-start" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.startBroadcast"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_startBroadcast"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.connection.broadcast-stop" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeConnection.stopBroadcast"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_stopBroadcast"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.input-enabled" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.setAudioInputEnabled"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_setAudioInputEnabled"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.input-device" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.setInputDevice"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_setInputDevice"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.output-device" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.setOutputDevice"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_setOutputDevice"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.input-volume" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.setInputVolume"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_setInputVolume"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.output-volume" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.setOutputVolume"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_setOutputVolume"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.input-devices" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.getInputDevices"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_getInputDevices"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.voice.engine.output-devices" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "NativeEngine.getOutputDevices"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeEngine_getOutputDevices"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

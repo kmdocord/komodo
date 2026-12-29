@@ -1,0 +1,9 @@
+{
+  "id": "@crit/VoiceAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI", "GatewayAPI"],
+  "capabilities": ["voice.state", "voice.join", "voice.leave"],
+  "hooks": ["voice.session"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

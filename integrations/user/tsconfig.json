@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["quickjs-types"],
+    "lib": ["ES2023"],
+    "target": "ES2020",
+    "paths": {
+      "@kmdo/types": ["../../types/index.d.ts"],
+      "@kmdo/types/gpui": ["../../types/gpui.d.ts"],
+      "@api/Settings": ["./api/Settings.ts"],
+      "@components/Paragraph": ["./components/Paragraph.ts"],
+      "@utils/types": ["./utils/types.ts"],
+      "@utils/constants": ["./utils/constants.ts"],
+      "@webpack/common": ["./webpack/common.ts"]
+    }
+  },
+  "files": ["../../types/index.d.ts", "../../types/gpui.d.ts", "./generated-api-types.d.ts"],
+  "include": [],
+  "exclude": []
+}

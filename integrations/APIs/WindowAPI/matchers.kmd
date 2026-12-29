@@ -1,0 +1,45 @@
+rule "window.state" {
+  target "discord-phoenix-rust-gpui"
+  api "WindowAPI"
+  finding "window-surface-state"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 0d 4e 61 28 f0 48 89 4c 24 60 48 c7 44 24 68 13 00 00 00 48 89 4c 24 70 48 c7 44 24 78 13 00 00 00 48 89 84 24 80 00 00 00 48 8d 3d e2 df d5 eb 48 8d 74 24 30 48 8d 4c 24 60 ba 02 00 00 00 ff 15 ?? ?? ?? ?? 89 e9 41 c6"
+  }
+  addend 43
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=string-literal", "rsi=[rsp+0x30]", "rdx=[rsp+0x60]", "edx=2"]
+  }
+  uses {
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}
+
+rule "window.controls" {
+  target "discord-phoenix-rust-gpui"
+  api "WindowAPI"
+  finding "window-controls-hit-test"
+  section ".text"
+  fingerprint {
+    bytes "41 56 53 48 81 ec 88 00 00 00 48 89 fb 48 8d 57 28 48 8d 0d b8 fa bd 04 48 8d 7c 24 28 48 89 de ff 15 ?? ?? ?? ?? 80 7c 24 28 01 74 10 0f b6 44 24 29 48 81 c4 88 00 00 00 5b 41 5e c3 4c 8b 74 24 30 4c 89 74 24 38 48 8b 03 48 89 04 24 48 89 e0 48 89 44 24 40 48 8d 05 63 0c 15 00 48 89 44 24 48 48 8d 35 c5 b3 32 eb 48 8d 7c 24 70 48 8d 54 24 40 ff 15 ?? ?? ?? ??"
+  }
+  addend 0
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=window"]
+  }
+  uses {
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

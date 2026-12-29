@@ -1,0 +1,22 @@
+rule "messaging.send" {
+  target "discord-phoenix-rust-gpui"
+  api "MessagingAPI"
+  finding "send-message-op"
+  section ".text"
+  fingerprint {
+    bytes "41 57 41 56 41 54 53 48 83 ec 18 48 89 cb 49 89 fe 48 89 d7 48 89 ce ff 15 ?? ?? ?? ?? 48 89 c7 ff 15 ?? ?? ?? ?? 49 89 c7 49 89 e4 4c 89 e7 4c 89 f6 ff 15 ?? ?? ?? ?? 4d 8b 44 24 08 4d 8b 4c 24 10 48 8d 15 8e ad de f5 b9 0c 00 00 00 4c 89 ff 4c 89 f6 ff 15 ?? ?? ?? ??"
+  }
+  addend 0
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi", "rsi", "rdx", "rcx", "r8", "r9"]
+  }
+  uses {
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

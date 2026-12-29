@@ -1,0 +1,9 @@
+{
+  "id": "@crit/MessagingAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI", "GatewayAPI"],
+  "capabilities": ["messages.read", "messages.send"],
+  "hooks": ["messaging.send"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

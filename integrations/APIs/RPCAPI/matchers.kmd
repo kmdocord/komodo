@@ -1,0 +1,22 @@
+rule "rpc.dispatch" {
+  target "discord-phoenix-rust-gpui"
+  api "RPCAPI"
+  finding "rpc-notification-dispatch"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 35 45 26 c2 eb 4c 89 ef 4c 89 e2 ff 15 ?? ?? ?? ?? 85 c0 0f 84 ?? ?? ?? ?? 48 8d 35 fd 6e 0d eb 4c 89 ef 4c 89 e2 ff 15 ?? ?? ?? ?? 85 c0 0f 85 ?? ?? ?? ?? 48 8d 35 3c e2 6e ec e9 ?? ?? ?? ?? f3 41 0f 6f 45 00 f3 41 0f 6f 4d 06 66 0f 74 0d ee 55 0e e7 66 0f 74 05 26 4a 0d e7 66 0f db c1 66 0f d7 c0 3d ff ff 00 00"
+  }
+  addend 66
+  abi {
+    kind detour
+    convention auto
+    registers ["r13=method", "r12=context", "xmm0/xmm1"]
+  }
+  uses {
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

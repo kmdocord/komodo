@@ -1,0 +1,23 @@
+profile "FSAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "liblibdiscord_wasm_host.so"
+
+rule "android.fs.app.path" {
+  target "discord-phoenix-rust-gpui"
+  api "FSAPI"
+  finding "AppLibrary.nativeAppPath"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_AppLibrary_nativeAppPath"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.fs.wasm.stored-entry" {
+  target "discord-phoenix-rust-gpui"
+  api "FSAPI"
+  finding "WasmRuntime.nativeStoredEntry"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeStoredEntry"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

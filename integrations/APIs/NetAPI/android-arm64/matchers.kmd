@@ -1,0 +1,73 @@
+profile "NetAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libdiscord.so"
+
+rule "android.net.connection.retry-policy" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.configureConnectionRetries"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_configureConnectionRetries"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.fast-udp-reconnect" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.fastUdpReconnect"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_fastUdpReconnect"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.udp-endpoint" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.setUdpEndpoint"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setUdpEndpoint"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.transport-options" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.setTransportOptions"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setTransportOptions"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.ping-interval" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.setPingInterval"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_setPingInterval"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.stats" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.getStats"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_getStats"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.net.connection.filtered-stats" {
+  target "discord-phoenix-rust-gpui"
+  api "NetAPI"
+  finding "NativeConnection.getFilteredStats"
+  section ".text"
+  symbol "Java_com_discord_native_engine_NativeConnection_getFilteredStats"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

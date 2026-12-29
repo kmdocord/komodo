@@ -1,0 +1,9 @@
+{
+  "id": "@crit/RPCAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI", "GatewayAPI"],
+  "capabilities": ["rpc.invoke", "rpc.events", "rpc.activity"],
+  "hooks": ["rpc.dispatch"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

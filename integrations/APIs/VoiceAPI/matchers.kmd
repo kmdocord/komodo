@@ -1,0 +1,23 @@
+rule "voice.session" {
+  target "discord-phoenix-rust-gpui"
+  api "VoiceAPI"
+  finding "voice-state-update"
+  section ".text"
+  fingerprint {
+    bytes "85 5c 24 60 74 3a 48 8d 15 eb 90 66 ef b9 12 00 00 00 48 8b 7c 24 08 48 8b 74 24 70 41 b8 01 00 00 00 ff 15 ?? ?? ?? ?? a8 01 74 14 48 8b 7c 24 08 48 8b 74 24 70 48 8b 54 24 78 e8 ?? ?? ?? ?? 44 85 7c 24"
+  }
+  addend 6
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=[rsp+8]", "rsi=[rsp+0x70]", "rdx=VOICE_STATE_UPDATE", "ecx=0x12", "r8d=1"]
+  }
+  uses {
+    constant(0x12)
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.20)
+project(kmdo_hook_core LANGUAGES C CXX)
+
+add_library(kmdo-hook-core STATIC ../../sidecar/hooks.c)
+target_include_directories(kmdo-hook-core PUBLIC ../../sidecar)
+target_compile_features(kmdo-hook-core PRIVATE c_std_11)
+set_target_properties(kmdo-hook-core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+if(MSVC)
+  target_compile_options(kmdo-hook-core PRIVATE /W4)
+else()
+  target_compile_options(kmdo-hook-core PRIVATE -Wall -Wextra -Wpedantic)
+endif()

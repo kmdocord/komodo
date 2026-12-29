@@ -1,0 +1,28 @@
+rule "command.registry" {
+  target "discord-phoenix-rust-gpui"
+  api "CommandAPI"
+  finding "command-bar-host-dispatch"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 7c 24 78 4c 89 e6 4c 89 ea ff 15 ?? ?? ?? ?? 41 8a ac 24 74 22 00 00 48 8d 35 bf 6e 32 0c 48 8d bc 24 a0 01 00 00 ff 15 ?? ?? ?? ?? 48 8d 15 ca e1 cf f2 48 8d bc 24 b8 00 00 00 48 8d b4 24 a0 01 00 00 b9 10 00 00 00 ff 15 ?? ?? ?? ??"
+  }
+  addend 46
+  abi {
+    kind detour
+    convention auto
+    registers ["rdx=command-bar-host", "ecx=0x10"]
+  }
+  uses {
+    buffer_near_stack(offset_hint: 0x78)
+    constant(0x10)
+    calls_nearby_function
+  }
+  uses {
+    constant(0x10)
+    calls_nearby_function
+  }
+  hook call_with(arg: "command-bar-host", flag: 0x10) {
+    mode detour
+    preset native_default
+  }
+}

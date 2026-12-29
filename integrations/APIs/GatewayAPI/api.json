@@ -1,0 +1,9 @@
+{
+  "id": "@crit/base/GatewayAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI"],
+  "capabilities": ["gateway.events", "gateway.state"],
+  "hooks": ["gateway.dispatch"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

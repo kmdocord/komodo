@@ -1,0 +1,163 @@
+profile "StreamAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libapp.so"
+
+rule "android.stream.host.end" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_end_video_stream"
+  section ".text"
+  symbol "dme_mobile_host_end_video_stream"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.host.release-surface" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_release_stream_surface"
+  section ".text"
+  symbol "dme_mobile_host_release_stream_surface"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.host.request-keyframe" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_request_keyframe"
+  section ".text"
+  symbol "dme_mobile_host_request_keyframe"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.host.drawn-size" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_set_stream_drawn_size"
+  section ".text"
+  symbol "dme_mobile_host_set_stream_drawn_size"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.host.video-presence" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_set_video_presence"
+  section ".text"
+  symbol "dme_mobile_host_set_video_presence"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.host.frame-callback" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "dme_mobile_host_set_video_frame_callback_with_release"
+  section ".text"
+  symbol "dme_mobile_host_set_video_frame_callback_with_release"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.bind" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoTileBind"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoTileBind"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.create" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoTileCreate"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoTileCreate"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.visible" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoTileSetVisible"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoTileSetVisible"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.view-size" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoTileSetViewSize"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoTileSetViewSize"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.surface" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoTileSetSurface"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoTileSetSurface"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.hardware-buffer" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeVideoPushHardwareBuffer"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeVideoPushHardwareBuffer"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.stream-drawn" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeStreamDrawn"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeStreamDrawn"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.tiles.stream-presented" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "VideoTiles.nativeStreamPresented"
+  section ".text"
+  symbol "Java_com_discord_media_VideoTiles_nativeStreamPresented"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.projection.resized" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "ProjectionBridge.nativeOnContentResized"
+  section ".text"
+  symbol "Java_com_discord_media_projection_ProjectionBridge_nativeOnContentResized"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.stream.projection.visibility" {
+  target "discord-phoenix-rust-gpui"
+  api "StreamAPI"
+  finding "ProjectionBridge.nativeOnVisibilityChanged"
+  section ".text"
+  symbol "Java_com_discord_media_projection_ProjectionBridge_nativeOnVisibilityChanged"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

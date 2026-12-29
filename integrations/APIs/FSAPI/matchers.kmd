@@ -1,0 +1,47 @@
+rule "fs.read" {
+  target "discord-phoenix-rust-gpui"
+  api "FSAPI"
+  finding "file-storage-read"
+  section ".text"
+  fingerprint {
+    bytes "41 56 53 48 83 ec 18 49 89 f6 48 89 fb 48 8b 3e 48 8d 35 85 59 14 ea ba 01 00 00 00 ff 15 ?? ?? ?? ?? 66 c7 44 24 08 00 01 4c 89 74 24 10 48 8d 4b 20 48 8d 35 ab 82 a3 ee 48 8d 7c 24 08 ba 11 00 00 00 ff 15 ?? ?? ?? ?? 48 85 c0"
+  }
+  addend 0
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi", "rsi"]
+  }
+  uses {
+    constant(0x10)
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}
+
+rule "fs.write" {
+  target "discord-phoenix-rust-gpui"
+  api "FSAPI"
+  finding "store-file-bytes"
+  section ".text"
+  fingerprint {
+    bytes "48 8d 4b 28 48 8d 35 7f 82 a3 ee 48 8d 7c 24 08 ba 11 00 00 00 ff 15 ?? ?? ?? ?? 48 85 c0 75 c3 80 7c 24 08 00 75 cb 48 8d 4b 30 48 8d 35 69 82 a3 ee 48 8d 7c 24 08 ba 0b 00 00 00 ff 15 ?? ?? ?? ?? 48 85 c0 75 9c 80 7c 24 08 00 75 a4 48 8d 35 50 44 f2 e9 48 8d 7c 24 08 ba 10 00 00 00 48 89 d9 ff 15 ?? ?? ?? ??"
+  }
+  addend 78
+  abi {
+    kind detour
+    convention auto
+    registers ["rdi=[rsp+8]", "rsi=store_file_bytes", "edx=0x10", "rcx=rbx"]
+  }
+  uses {
+    constant(0x10)
+    calls_nearby_function
+  }
+  hook detour {
+    mode detour
+    preset native_default
+  }
+}

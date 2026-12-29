@@ -1,0 +1,63 @@
+profile "ProcessAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "liblibdiscord_wasm_host.so"
+
+rule "android.process.wasm.start" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "WasmRuntime.nativeStart"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeStart"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.process.wasm.dispatch" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "WasmRuntime.nativeDispatch"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeDispatch"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.process.wasm.create-linked" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "WasmRuntime.nativeCreateLinked"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeCreateLinked"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.process.wasm.destroy" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "WasmRuntime.nativeDestroy"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeDestroy"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.process.wasm.background" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "WasmRuntime.nativeNoteBackground"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_leyline_bridge_WasmRuntime_nativeNoteBackground"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.process.quick-exit" {
+  target "discord-phoenix-rust-gpui"
+  api "ProcessAPI"
+  finding "ProcessExit.nativeQuickExit"
+  section ".text"
+  symbol "Java_com_discord_nativeapp_ProcessExit_nativeQuickExit"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}

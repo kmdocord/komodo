@@ -1,0 +1,57 @@
+{
+  "name": "@kmdo/komodo",
+  "version": "0.1.0",
+  "module": "index.ts",
+  "type": "module",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://codeberg.org/api/packages/Kmdo/npm/"
+  },
+  "files": [
+    "bin/",
+    "kmdo.ts",
+    "lib/",
+    "kmd/",
+    "integrations/",
+    "plugins/",
+    "sidecar/",
+    "vendor/ninja/",
+    "kiss/",
+    "types/",
+    "scripts/",
+    "injectables/",
+    "quickjs/",
+    "index.ts",
+    "README.md",
+    "justfile"
+  ],
+  "bin": {
+    "kmdo": "./bin/kmdo.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "format": "node bin/kmdo.mjs repo fmt",
+    "publish:codeberg": "npm publish"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@alexaltea/capstone-js": "^5.0.9",
+    "@jridgewell/source-map": "^0.3.11",
+    "@types/yargs": "^17.0.35",
+    "figlet": "^1.13.2",
+    "jszip": "^3.10.2",
+    "undici": "^8.14.1",
+    "yargs": "^18.2.1",
+    "zlib": "^1.0.5",
+    "bun": "^1.4.3",
+    "esbuild": "^0.25.0",
+    "minimatch": "^9.0.5",
+    "prettier": "^3.10.2",
+    "terser": "^5.51.4",
+    "quickjs-types": "^1.2.0",
+    "tsx": "^4.19.0"
+  }
+}

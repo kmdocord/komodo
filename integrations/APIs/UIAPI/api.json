@@ -1,0 +1,9 @@
+{
+  "id": "@crit/UIAPI",
+  "version": 1,
+  "wraps": ["ExposeAPI", "WindowAPI"],
+  "capabilities": ["ui.notifications", "ui.panels", "ui.theme"],
+  "hooks": ["ui.window-state"],
+  "matcherProfile": "matchers.kmd",
+  "development": "dev/"
+}

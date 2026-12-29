@@ -1,0 +1,8 @@
+{
+  "id": "@kmdo/plugin-menu",
+  "name": "Komodo Plugins",
+  "version": 1,
+  "entry": "main.ts",
+  "events": [],
+  "apis": ["@crit/UIAPI"]
+}

@@ -1,0 +1,45 @@
+{
+  "@meta": {
+    "version": "1.0.0",
+    "name": "Crit.RIP Authentic Vegan Komodo Repos:tm:"
+  },
+  "roots": ["integrations/"],
+  "integrations": {
+    "@kmdo/plugin-menu": "plugins/PluginMenu",
+    "@kmdo/message-logger": "plugins/MessageLogger",
+    "@kmdo/custom-rpc": "plugins/CustomRPC",
+    "@kmdo/friend-notifications": "plugins/FriendNotifications",
+    "@crit/unlock": "integrations/unlockPhoenix",
+    "@kiss/theme-starter": "kiss/integrations/ThemeStarter"
+  },
+  "apis": {
+    "@crit/dev/ExposeAPI": "integrations/APIs/ExposeAPI/dev",
+    "@crit/dev/GatewayAPI": "integrations/APIs/GatewayAPI/dev",
+    "@crit/dev/NetAPI": "integrations/APIs/NetAPI/dev",
+    "@crit/dev/WindowAPI": "integrations/APIs/WindowAPI/dev",
+    "@crit/dev/FSAPI": "integrations/APIs/FSAPI/dev",
+    "@crit/dev/ProcessAPI": "integrations/APIs/ProcessAPI/dev",
+    "@crit/CommandAPI": "integrations/APIs/CommandAPI",
+    "@crit/MessagingAPI": "integrations/APIs/MessagingAPI",
+    "@crit/RPCAPI": "integrations/APIs/RPCAPI",
+    "@crit/UserAPI": "integrations/APIs/UserAPI",
+    "@crit/UIAPI": "integrations/APIs/UIAPI",
+    "@crit/StreamAPI": "integrations/APIs/StreamAPI",
+    "@crit/VoiceAPI": "integrations/APIs/VoiceAPI",
+    "@crit/SysAPI": "integrations/APIs/SysAPI",
+    "@crit/dev/CommandAPI": "integrations/APIs/CommandAPI/dev",
+    "@crit/dev/MessagingAPI": "integrations/APIs/MessagingAPI/dev",
+    "@crit/dev/UserAPI": "integrations/APIs/UserAPI/dev",
+    "@crit/dev/UIAPI": "integrations/APIs/UIAPI/dev",
+    "@crit/dev/RPCAPI": "integrations/APIs/RPCAPI/dev",
+    "@crit/dev/StreamAPI": "integrations/APIs/StreamAPI/dev",
+    "@crit/dev/VoiceAPI": "integrations/APIs/VoiceAPI/dev",
+    "@crit/KISSAPI": "kiss/integrations/APIs/KISSAPI"
+  },
+  "formatter": {
+    "engine": "@komodo",
+    "preset": "@komodo",
+    "include": ["**/*.{ts,tsx,js,mjs,cjs,json,md}"],
+    "exclude": ["node_modules/**", "quickjs/**", "lo/**", ".kmdo/**", "dist/**", "build/**"]
+  }
+}

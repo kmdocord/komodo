@@ -1,0 +1,64 @@
+profile "UIAPI" target "discord-phoenix-rust-gpui"
+architecture x86_64
+
+rule "ui.user-settings-menu.reference" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "UserSettingsMenu"
+  section ".text"
+  select "all"
+  uses {
+    references_string(value: "UserSettingsMenu")
+    function_start
+  }
+}
+
+rule "ui.settings-sidebar.reference" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "Settings sidebar"
+  section ".text"
+  select "all"
+  uses {
+    references_string(value: "Settings sidebar")
+    function_start
+  }
+}
+
+rule "ui.settings-page.plugins.dispatch" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "settings-page-plugins-dispatch"
+  section ".text"
+  select "all"
+  addend 0x4b
+  fingerprint {
+    bytes "48 8d 15 1f b3 c4 f0 48 8d 8c 24 c0 00 00 00 48 89 51 10 48 c7 41 18 10 00 00 00 48 8d 15 bb 0f e6 f0 48 89 51 20 48 c7 41 28 07 00 00 00 48 c7 01 00 00 00 00 66 c7 41 30 02 00 48 8d b4 24 50 03 00 00 48 8b 7c 24 50 48 89 c2 ff 15 ?? ?? ?? ?? 48 8b 44 24 38 48"
+  }
+  uses {
+    references_string(value: "UserSettingsMenu")
+  }
+}
+
+rule "ui.gpui.settings-nav.route.query" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "settings-nav-route-builder"
+  section ".text"
+  select "all"
+  addend 0xd
+  fingerprint {
+    bytes "48 8d bc 24 80 00 00 00 48 8b 74 24 30 ff 15 ?? ?? ?? ?? 49 8b 1f 49 8b 77 08 48 ff 03"
+  }
+}
+
+rule "ui.gpui.app-entry.query" {
+  target "discord-phoenix-rust-gpui"
+  api "UIAPI"
+  finding "gpui-app-init"
+  section ".text"
+  select "all"
+  fingerprint {
+    bytes "48 89 df 4c 89 f6 ff 15 ?? ?? ?? ?? 49 83 7f 18 00 0f 85 e3 01 00 00"
+  }
+}

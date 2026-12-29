@@ -1,0 +1,103 @@
+profile "ExposeAPI" target "discord-phoenix-rust-gpui"
+architecture aarch64
+image "libapp.so"
+
+rule "android.expose.app-access-gate" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "Phoenix app-access experiment evaluator"
+  section ".text"
+  uses { phoenix_experiment_gate }
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.app.init" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "ld_app_init"
+  section ".text"
+  symbol "ld_app_init"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.app.start" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "__libdiscord_app_start"
+  section ".text"
+  symbol "__libdiscord_app_start"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.app.stop" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "__libdiscord_app_stop"
+  section ".text"
+  symbol "__libdiscord_app_stop"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.app.event" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "__libdiscord_app_event"
+  section ".text"
+  symbol "__libdiscord_app_event"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.app.event-owned" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "__libdiscord_app_event_owned"
+  section ".text"
+  symbol "__libdiscord_app_event_owned"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.domain-hooks" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "libdiscord_domain_hooks"
+  section ".text"
+  symbol "libdiscord_domain_hooks"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.ld-event" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "ld_event"
+  section ".text"
+  symbol "ld_event"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.ld-start" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "ld_start"
+  section ".text"
+  symbol "ld_start"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
+
+rule "android.expose.ld-stop" {
+  target "discord-phoenix-rust-gpui"
+  api "ExposeAPI"
+  finding "ld_stop"
+  section ".text"
+  symbol "ld_stop"
+  abi { kind detour convention aapcs64 }
+  hook detour { mode detour preset native_default }
+}
